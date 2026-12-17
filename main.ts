@@ -56,7 +56,8 @@ function maskEmails(t) {
     if (a > p && L[t.charCodeAt(a - 1)]) {
       let r = a + 1;
       while (r < n && D[t.charCodeAt(r)]) r++;
-      for (let d = r - 1; d >= a + 2; d--) {
+      // A domain needs at least one character, a dot and two letters.
+      for (let d = r - a >= 5 ? r - 1 : a + 1; d >= a + 2; d--) {
         if (t.charCodeAt(d) === 46) { // '.'
           let j = d + 1;
           while (j < r && T[t.charCodeAt(j)]) j++;
